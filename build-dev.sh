@@ -21,7 +21,7 @@ cd "$projectdir"
 composer8.2 install
 composer8.2 check-platform-reqs
 
-for v in 8.5 8.4 8.3 8.2; do
+for v in 8.6 8.5 8.4 8.3 8.2; do
     php$v vendor/bin/parallel-lint \
         --exclude vendor/ \
         ./
@@ -29,7 +29,7 @@ done
 vendor/bin/phpstan analyse
 php_codesniffer
 
-for v in 8.5 8.4 8.3 8.2; do
+for v in 8.6 8.5 8.4 8.3 8.2; do
     php$v vendor/bin/phpunit --testsuite unit
     php$v vendor/bin/phpunit --testsuite integration
 done
